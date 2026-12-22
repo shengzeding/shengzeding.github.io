@@ -6,15 +6,13 @@ permalink: /
 ---
 
 
-I am a first-year Ph.D. student in the Sibley School of Mechanical and Aerospace Engineering at **Cornell University**.
+I am a Ph.D. student in the [Sibley School of Mechanical and Aerospace Engineering](https://www.mae.cornell.edu/) at [Cornell University](https://www.cornell.edu/).
 
-My research focuses on **scientific machine learning** and **computational methods** for complex physical systems. I am particularly interested in developing data-driven and statistical approaches, and integrating them with physics-based models, numerical solvers, and differentiable simulation.
+My research focuses on **scientific machine learning** and **differentiable physics**. I am particularly interested in developing data-driven and computational methods for modeling and understanding complex physical systems.
 
 My interests span applications in fluid, energy, and biomedical systems.
 
-Prior to joining Cornell, I completed my undergraduate training in engineering and mathematics at **Shanghai Jiao Tong University**.
-
-
+Prior to joining Cornell, I completed my undergraduate training in engineering and mathematics at [Shanghai Jiao Tong University](https://en.sjtu.edu.cn/).
 
 
 
