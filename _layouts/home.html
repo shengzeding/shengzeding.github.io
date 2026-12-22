@@ -101,12 +101,21 @@
         line-height: 1.2;
       }
 
+      .page-title-zh {
+        display: block;
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 1.1rem;
+        font-weight: 500;
+        letter-spacing: .12em;
+      }
+
       .intro-grid {
         display: grid;
         grid-template-columns: minmax(280px, .92fr) minmax(0, 1.08fr);
         gap: clamp(42px, 7vw, 88px);
         align-items: start;
-        margin-top: 68px;
+        margin-top: 46px;
       }
 
       .profile {
@@ -120,13 +129,6 @@
         height: auto;
         margin: 0 auto 24px;
         border-radius: 2px;
-      }
-
-      .profile-name {
-        margin: 0;
-        font-size: 1.15rem;
-        font-weight: 500;
-        letter-spacing: .08em;
       }
 
       .profile-role {
@@ -179,7 +181,7 @@
         .intro-grid {
           grid-template-columns: 1fr;
           gap: 38px;
-          margin-top: 44px;
+          margin-top: 32px;
         }
         .content { max-width: none; }
         .content p { font-size: 1rem; }
@@ -204,18 +206,18 @@
     </header>
 
     <main>
-      <h1 class="page-title">SHENGZE DING</h1>
+      {% assign author_names = site.author.name | split: '<br>' %}
+      {% assign chinese_name = author_names[1] | strip %}
+      <h1 class="page-title">
+        SHENGZE DING
+        {% if chinese_name != empty %}
+          <span class="page-title-zh" lang="zh-Hans">{{ chinese_name }}</span>
+        {% endif %}
+      </h1>
 
       <section class="intro-grid" aria-label="About Shengze Ding">
         <aside class="profile">
           <img class="profile-photo" src="{{ '/images/avatar_newv2.jpg' | relative_url }}" alt="{{ site.author.name | strip_html }}">
-          {% assign author_names = site.author.name | split: '<br>' %}
-          {% assign chinese_name = author_names[1] | strip %}
-          {% if chinese_name != empty %}
-            <h2 class="profile-name" lang="zh-Hans">{{ chinese_name }}</h2>
-          {% else %}
-            <h2 class="profile-name">{{ author_names | first | strip }}</h2>
-          {% endif %}
           <p class="profile-role">{{ site.author.bio }}</p>
           <div class="profile-contact">
             {% if site.author.email %}<p><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>{% endif %}
