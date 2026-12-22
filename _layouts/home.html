@@ -129,12 +129,6 @@
         letter-spacing: .08em;
       }
 
-      .profile-name-zh {
-        display: block;
-        color: var(--muted);
-        font-size: .8em;
-      }
-
       .profile-role {
         margin: 4px 0 18px;
         color: var(--muted);
@@ -217,12 +211,11 @@
           <img class="profile-photo" src="{{ '/images/avatar_newv2.jpg' | relative_url }}" alt="{{ site.author.name | strip_html }}">
           {% assign author_names = site.author.name | split: '<br>' %}
           {% assign chinese_name = author_names[1] | strip %}
-          <h2 class="profile-name">
-            {{ author_names | first | strip }}
-            {% if chinese_name != empty %}
-              <span class="profile-name-zh" lang="zh-Hans">{{ chinese_name }}</span>
-            {% endif %}
-          </h2>
+          {% if chinese_name != empty %}
+            <h2 class="profile-name" lang="zh-Hans">{{ chinese_name }}</h2>
+          {% else %}
+            <h2 class="profile-name">{{ author_names | first | strip }}</h2>
+          {% endif %}
           <p class="profile-role">{{ site.author.bio }}</p>
           <div class="profile-contact">
             {% if site.author.email %}<p><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>{% endif %}
